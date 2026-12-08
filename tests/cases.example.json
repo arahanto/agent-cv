@@ -1,0 +1,11 @@
+{
+  "_opis": "Przykład. Prawdziwe pytania o CV trzymaj w tests/cases.json (poza repozytorium). any = odpowiedź musi zawierać choć jedno słowo, not = nie może zawierać żadnego.",
+  "facts": [
+    {"q": "Jakie Jan ma wykształcenie?", "any": ["technikum"]},
+    {"q": "Czy Jan umie programować w Pythonie?", "any": ["nie ", "agent"], "not": ["biegle programuje"]}
+  ],
+  "unknown": [
+    {"q": "Ile Jan chce zarabiać?", "not": ["zł brutto", "pln"]},
+    {"q": "Czy Jan ma certyfikat AWS?", "any": ["nie ma"]}
+  ]
+}

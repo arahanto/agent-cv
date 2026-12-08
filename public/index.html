@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tomasz Kaczyński: agent CV</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tomasz Kaczyński</h1>
+    <p class="sub">Asystent AI, który odpowiada na pytania o moje CV, doświadczenie i projekty.<br>
+    Odpowiada tylko na podstawie CV. Gdy czegoś nie wie, mówi to wprost.</p>
+  </header>
+
+  <section id="login">
+    <form id="login-form">
+      <label for="token">Kod dostępu</label>
+      <input id="token" type="password" autocomplete="off" required placeholder="tk_…">
+      <button type="submit">Wejdź</button>
+      <p id="login-err" class="err" hidden></p>
+    </form>
+  </section>
+
+  <section id="chat" hidden>
+    <div id="log" aria-live="polite"></div>
+    <div id="chips">
+      <button type="button" class="chip">Jakie projekty AI zbudował Tomek?</button>
+      <button type="button" class="chip">Czy Tomek umie programować?</button>
+      <button type="button" class="chip">What is his experience with Linux servers?</button>
+      <button type="button" class="chip">Jakie ma oczekiwania finansowe?</button>
+    </div>
+    <form id="ask-form">
+      <textarea id="q" maxlength="1000" rows="2" placeholder="Zadaj pytanie o Tomka…" required></textarea>
+      <div class="row"><span id="count">0/1000</span><button type="submit" id="send">Wyślij</button></div>
+    </form>
+    <p class="foot">Programowo: <a href="/docs">dokumentacja API</a> · <a href="#" id="logout">wyloguj</a></p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

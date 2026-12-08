@@ -1,0 +1,25 @@
+{
+  "name": "cv",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "350afa058a3fd81b379564d476a8f2ca",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "drop-trailing-slash" },
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "Guard" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guard"] }],
+  "vars": {
+    "MODEL": "claude-haiku-5-5",
+    "PRICE_IN": "0.10",
+    "PRICE_OUT": "0.50",
+    "MAX_OUTPUT_TOKENS": "1500",
+    "BUDGET_TOTAL_USD": "3.00",
+    "BUDGET_DAILY_USD": "1.00",
+    "TOKEN_PER_MIN": "10",
+    "TOKEN_PER_DAY": "300",
+    "IP_PER_MIN": "30"
+  },
+  "observability": { "enabled": false }
+}

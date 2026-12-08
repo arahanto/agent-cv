@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.token
+raport*.md
+
+# Prywatne: prawdziwe CV i pytania testowe o fakty z CV
+src/knowledge.md
+tests/cases.json

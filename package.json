@@ -1,0 +1,18 @@
+{
+  "name": "agent-cv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent AI odpowiadający na pytania o CV kandydata: czat + REST API na Cloudflare Workers, z tokenami, limitami i budżetem kosztów.",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "python3 tests/run_tests.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

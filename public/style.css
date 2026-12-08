@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f8; color: #1d2733; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+h1 { margin: 0; font-size: 1.6rem; color: #1f4e79; }
+.sub { margin: 6px 0 20px; color: #50606f; font-size: .95rem; }
+form { display: flex; flex-direction: column; gap: 8px; }
+label { font-weight: 600; }
+input, textarea { font: inherit; padding: 10px 12px; border: 1px solid #c5ced8; border-radius: 10px; background: #fff; }
+textarea { resize: vertical; min-height: 56px; }
+button { font: inherit; padding: 10px 16px; border: 0; border-radius: 10px; background: #1f4e79; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+#login form { max-width: 360px; }
+.err { color: #b42318; margin: 0; }
+#log { display: flex; flex-direction: column; gap: 10px; min-height: 120px; margin-bottom: 12px; }
+.msg { padding: 10px 14px; border-radius: 14px; max-width: 88%; white-space: pre-wrap; word-wrap: break-word; }
+.msg.user { align-self: flex-end; background: #1f4e79; color: #fff; }
+.msg.bot { align-self: flex-start; background: #fff; border: 1px solid #dde3ea; }
+.msg.pending { color: #8a96a3; }
+.msg.error { border-color: #f1b5ae; background: #fff4f2; color: #b42318; }
+#chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip { background: #e6edf4; color: #1f4e79; padding: 6px 10px; font-size: .85rem; border-radius: 999px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+#count { color: #8a96a3; font-size: .8rem; }
+.foot { font-size: .85rem; color: #6b7785; margin-top: 18px; }
+a { color: #1f4e79; }
+.docs h2 { margin-top: 28px; font-size: 1.15rem; color: #1f4e79; }
+.docs pre { background: #1d2733; color: #e6edf4; padding: 12px 14px; border-radius: 10px; overflow-x: auto; font-size: .85rem; }
+.docs code { background: #e6edf4; padding: 1px 5px; border-radius: 5px; font-size: .9em; }
+.docs table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.docs th, .docs td { border: 1px solid #dde3ea; padding: 6px 8px; text-align: left; vertical-align: top; }
+.docs th { background: #e6edf4; }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>API: agent CV Tomasza Kaczyńskiego</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="docs">
+<h1>API agenta CV</h1>
+<p class="sub">Ten sam agent co w <a href="/">czacie</a>, dostępny programowo. Schemat OpenAPI 3.1: <a href="/openapi.json">/openapi.json</a>.</p>
+
+<h2>Autoryzacja</h2>
+<p>Nagłówek <code>Authorization: Bearer &lt;token&gt;</code>. Token (<code>tk_…</code>) jest osobny dla każdego odbiorcy, ma datę ważności i można go unieważnić. Daje dostęp tylko do tej aplikacji, nie do dostawcy modelu.</p>
+
+<h2>POST /api/v1/chat</h2>
+<pre>curl -s https://cv.tomasz-kaczynski.workers.dev/api/v1/chat \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Jakie projekty AI zbudował Tomek?"}'</pre>
+<p>Treść żądania:</p>
+<table>
+<tr><th>Pole</th><th>Typ</th><th>Opis</th></tr>
+<tr><td><code>message</code></td><td>string, 1–1000 znaków</td><td>pytanie (PL lub EN)</td></tr>
+<tr><td><code>conversation_id</code></td><td>string, opcjonalne</td><td>id z poprzedniej odpowiedzi, aby kontynuować wątek</td></tr>
+</table>
+<p>Odpowiedź:</p>
+<pre>{
+  "answer": "Tomek zbudował …",
+  "conversation_id": "82eb24aa2a144138b671deb9b3820cfa",
+  "model": "claude-haiku-5-5",
+  "usage": {"input_tokens": 4394, "output_tokens": 280, "cost_usd": 0.000579}
+}</pre>
+<p>Historię rozmowy (ostatnie 6 wiadomości, 1 h) przechowuje serwer, więc klient nie może podrobić wcześniejszych odpowiedzi agenta.</p>
+
+<h2>GET /api/v1/limits</h2>
+<p>Limity i dzisiejsze zużycie dla Twojego tokenu.</p>
+
+<h2>GET /api/v1/health</h2>
+<p>Bez tokenu. Zwraca <code>{"status":"ok"}</code>.</p>
+
+<h2>Błędy</h2>
+<p>Format: <code>{"error": "&lt;kod&gt;", "message": "&lt;opis&gt;"}</code></p>
+<table>
+<tr><th>HTTP</th><th>error</th><th>Kiedy</th></tr>
+<tr><td>401</td><td>unauthorized</td><td>brak, zły, wygasły lub unieważniony token</td></tr>
+<tr><td>422</td><td>invalid_message, empty_message</td><td>puste pytanie lub ponad 1000 znaków</td></tr>
+<tr><td>429</td><td>rate_limited, daily_limit, too_many_auth_failures</td><td>limit zapytań (nagłówek Retry-After)</td></tr>
+<tr><td>503</td><td>budget_exhausted, daily_budget_exhausted, upstream_busy</td><td>wyczerpany budżet kosztów albo przeciążony model</td></tr>
+<tr><td>502</td><td>upstream_error</td><td>błąd dostawcy modelu</td></tr>
+</table>
+
+<h2>Limity</h2>
+<ul>
+<li>Na token: 10 pytań na minutę, 300 na dobę. Na adres IP: 30 żądań na minutę. Po 10 nieudanych logowaniach z jednego IP blokada na 10 minut.</li>
+<li>Pytanie do 1000 znaków, odpowiedź do 2500 znaków.</li>
+<li>Budżet kosztów: 1 USD na dobę i 3 USD łącznie, sprawdzany przed każdym wywołaniem modelu.</li>
+</ul>
+</main>
+</body>
+</html>
